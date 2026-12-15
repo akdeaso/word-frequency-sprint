@@ -7,14 +7,15 @@
 Entry for the make.fun bounty
 [Fastest Top-10 Word Frequency Sprint in Node](https://make.fun/bounty/u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636).
 
-Single-pass byte scan over the input buffer. Words up to 16 letters are packed
-into an exact base-32 identity key (two-part key, whole-word compare, so hash
+`main.ts` is the one-line import the brief allows; the engine is `main.mjs`.
+Single-pass byte scan over the input buffer. Words up to 12 letters pack
+exactly into a two-part base-32 identity key (first 6 letters + rest, so hash
 collisions can never merge distinct words) counted in a growable
-open-addressing table; words of at most 3 letters use direct counters; longer
-words are counted by full text in a Map. A 16 KiB sample detects long-word
-text, which is counted through native latin1 split + Map instead. The top 10
-are selected by count descending, then lexicographic order (the left-aligned
-packed code sorts numerically in lexicographic order).
+open-addressing table; words of at most 3 letters use direct counters. A word
+over 12 letters switches to native latin1 split with a null-prototype counter
+(exact whole-word keys). Top-10 selection is candidate-only: the threshold
+count first, then only greater counts and the lexicographically smallest ties
+(left-aligned packed codes sort numerically in lexicographic order).
 
 Run: `node main.ts` with `MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR` set
 (defaults `/input` and `/output`).
