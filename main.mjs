@@ -23,7 +23,7 @@ const solve=()=>{const n=buf.length,b=new Uint8Array(buf.buffer,buf.byteOffset,n
   if(len<=3){if(!dir[v])dd[ndd++]=v;dir[v]++}
   else{let h=M(v^w,2654435761)>>>sh;
    while(1){const k=K[h*2];
-    if(!k){K[h*2]=v;K[h*2+1]=w;C[h]=1;D[nd++]=h;if(nd>cap*.7)grow();break}
+    if(!k){K[h*2]=v;K[h*2+1]=w;C[h]=1;D[nd++]=h;if(nd*10>cap*7)grow();break}
     if(k===v&&K[h*2+1]===w){C[h]++;break}h=(h+1)&mask}}}
  const tot=nd+ndd,A=new T(tot*2),E=new T(tot);
  for(let d=0;d<ndd;d++){A[d*2]=dd[d];E[d]=dir[dd[d]]}
