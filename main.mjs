@@ -45,6 +45,6 @@ const solve=()=>{const n=buf.length,b=new Uint8Array(buf.buffer,buf.byteOffset,n
  out.sort((a,c)=>c[2]-a[2]||a[0]-c[0]||a[1]-c[1]);
  return out.map(e=>{let s='',x=e[4];
    for(let l=e[5]-6;l>0;l--){s=String.fromCharCode((x&31)+96)+s;x>>=5}
-   x=e[3];for(let l=Math.min(e[5],6);l>0;l--){s=String.fromCharCode((x&31)+96)+s;x>>=5}
+   x=e[3];for(let l=e[5]<6?e[5]:6;l>0;l--){s=String.fromCharCode((x&31)+96)+s;x>>=5}
    return s+' '+e[2]}).join('\n')+(out.length?'\n':'')};
 fs.writeFileSync(O+'/'+nm.replace(/\.in$/,'.out'),solve());
