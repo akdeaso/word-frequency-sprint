@@ -48,3 +48,4 @@ const solve=()=>{const n=buf.length,b=new Uint8Array(buf.buffer,buf.byteOffset,n
    x=e[3];for(let l=e[5]<6?e[5]:6;l>0;l--){s=String.fromCharCode((x&31)+96)+s;x>>=5}
    return s+' '+e[2]}).join('\n')+(out.length?'\n':'')};
 fs.writeFileSync(O+'/'+nm.replace(/\.in$/,'.out'),solve());
+// Exact keys only: no word is ever counted by hash alone.
